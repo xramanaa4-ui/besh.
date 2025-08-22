@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winners Gaming Platform</title>
+    <script> 
+    let img = new Image();
+    img.src =("logo.png")
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .roulette-wheel {
+            width: 690px;
+            height: 690px;
+            margin: 2vh auto;
+            border-radius: 50%;
+            box-shadow: 0 1vh 2vh rgba(0, 0, 0, 0.3);
+            transform: rotate(0deg);
+            backface-visibility: hidden;
+            
+        }
+        
+        .roulette-canvas {
+            border-radius: 100%;
+            transform: scale(1.15);
+            
+        }
+        
+        .wheel-center {
+            position: absolute;
+            top: 500%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #3e667a, #2980b9);
+            border-radius: 50%;
+            border: 4px solid #ecf0f1;
+            box-shadow: 0 0 1.5vh rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4vh;
+            z-index: 10;
+        }
+        
+        .roulette-pointer {
+            position: absolute;
+            top: -1.5vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 30px solid #356935;
+            filter: drop-shadow(0 0.2vh 0.4vh rgba(0,0,0,0.5));
+            z-index: 20;
+        }
+        
+        .prize-section {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4vh;
+        }
+        
+        .chat-message {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(1vh);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background:rgba(255,255, 255, 0.2);
+            backdrop-filter: blur(2vh);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            max-width: 200vh;
+            margin: 1rem;
+        }
+        
+        .gradient-bg {
+          background: url("background22.webp");
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+
+        .gradient-bgg {
+          background: url("background1.webp");
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+        
+        .diamond-bg {
+            background: linear-gradient(135deg,  #cb704c 50%, #b05940 100%); 
+        }
+        
+        .golden-bg {
+            background: linear-gradient(135deg, #cb704c 50%, #b05940 100%); 
+        
+        }
+
+    
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen"> 
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="min-h-screen flex items-center justify-center p-8">
+        <div class="text-center" style="position: absolute;right: 3vh; top: 22vh;">
+            <img src="title1.png">
+            <br><br>                                               
+            <p class="text-xl font-bold text-white  mb-12" style="position: absolute;right: 7vh;">تقدر من خلال الازرار تدخل على الواجهه الخاصه بالسحب  </p>
+            <br><br>
+            <p class="text-xl font-bold  text-white mb-12" style="position: absolute;right: 7vh;">لجوائز القولد والدايموند </p>
+            <br> <br> 
+            <div class="flex flex-col md:flex-row gap-8 justify-center items-center" style="position: absolute; right: 7vh; top: 48vh;">
+                <!-- زر Diamond Winners -->
+                <button onclick="showDiamondGame()" class="diamond-bg hover:scale-105 transform transition-all duration-300 rounded-2xl p-8 shadow-2xl text-white font-bold text-2xl min-w-[40vn] min-h-[10vh] flex flex-col items-center justify-center">  
+                    <div>Diamond Winners</div>
+                    <div class="text-sm mt-2 opacity-80">سحب على الجوائز الماسية</div>
+                </button>
+                
+                <!-- زر Golden Winners -->
+                <button onclick="showGoldenGame()" class="golden-bg hover:scale-105 transform transition-all duration-300 rounded-2xl p-8 shadow-2xl text-white font-bold text-2xl min-w-[40vn] min-h-[10vh] flex flex-col items-center justify-center">
+                    <div>Golden Winners</div>
+                    <div class="text-sm mt-2 opacity-80">سحب على الجوائز الذهبية</div>
+                </button>
+            </div>
+        </div>
+          <img src='m1.png' style="position: absolute; left: 2vh;">
+    </div>
+
+ 
+    <!-- صفحة Diamond Winners -->
+    <div id="diamondPage" class="hidden min-h-screen p-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="showMainPage()" class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg transition-all duration-300"  style="position: absolute;right: 2vh;">
+                    ← العودة للرئيسية
+                </button>
+                <br>
+                <br>
+                <h1 class="text-3xl font-bold text-white flex items-center gap-3"   style="position: absolute;left: 2vh;">
+                    💎 Diamond Winners
+                </h1>
+            
+        
+                <div></div>
+            </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-120px)]">
+                <!-- قائمة الأسماء -->
+                <div class="lg:w-1/4 bg-white/10 backdrop-blur-md rounded-xl p-4"  style="position: absolute;right: 2vh; height:87vh;">
+                    <h3 class="text-white font-bold text-lg mb-4 text-center" >🏆 المشاركون</h3>
+                    <div id="diamondParticipants" class="space-y-2 max-h-[85vh] overflow-y-auto">
+                        <!-- سيتم إضافة المشاركين هنا -->
+                    </div>
+                </div>
+
+                <!-- منطقة الروليت والإضافة -->
+                <div class="lg:w-3/5 flex flex-col"  style="position: absolute;left: 10vh; top: 2vh;">
+                    <!-- منطقة الروليت -->
+                    <div class="flex-1 flex flex-col items-center justify-center rounded-xl p-8 mb-6">
+                        <div class="relative mb-8">
+                            <div class="roulette-pointer"></div>
+                            <div class="roulette-wheel">
+                                <canvas id="diamondRoulette" class="roulette-canvas" width="695" height="695"></canvas>
+                            </div>
+                        </div>
+                        
+                        <button id="diamondSpinBtn" onclick="spinDiamondRoulette()" class="bg-gradient-to-r from-green-800 to-green-700 hover:from-green-900 hover:to-green-800 text-white font-bold py-4 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-all duration-300">
+                             ابدأ السحب
+                        </button>
+                        
+                        <div id="diamondResult" class="mt-2 text-center text-white font-bold text-xl"></div>
+                    </div>
+
+                    <!-- إضافة المشاركين -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-4" style="position: absolute;  top:95%; left:22vh;">
+                        <h3 class="text-white font-bold text-lg mb-4 text-center">➕ إضافة مشارك</h3>
+                        
+                        <div class="flex gap-4 items-center justify-center">
+                            <input id="diamondNameInput" type="text" placeholder="اسم المشارك..." class="flex-1 max-w-md bg-white/20 text-white placeholder-white/70 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" style="width: 80vh;">
+                            <button onclick="addDiamondParticipant()" class="bg-green-700 hover:bg-green-800 text-white px-6 py-2 rounded-lg transition-colors duration-300">إضافة</button>
+                            <button onclick="clearDiamondParticipants()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors duration-300">
+                                🗑️ مسح الكل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة Golden Winners -->
+    <div id="goldenPage" class="hidden min-h-screen p-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="showMainPage()" class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg transition-all duration-300" style="position: absolute;right: 2vh;">
+                    ← العودة للرئيسية
+                </button>
+                <br> <br>
+                <h1 class="text-3xl font-bold text-white flex items-center gap-3" style="position: absolute; left: 2vh;">
+                    🏆 Golden Winners
+                </h1>
+                <div></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-120px)]">
+                <!-- قائمة الأسماء -->
+                <div class="lg:w-1/4 bg-white/10 backdrop-blur-md rounded-xl p-4" style="position: absolute;right: 2vh; height: 87vh;">
+                    <h3 class="text-white font-bold text-lg mb-4 text-center">🏆 الجوائز</h3>
+                    <div id="goldenParticipants" class="space-y-2 max-h-[85vh] overflow-y-auto">
+                        <!-- سيتم إضافة المشاركين هنا -->
+                    </div>
+                </div>
+
+                <!-- منطقة الروليت والإضافة -->
+                <div class="lg:w-3/5 flex flex-col" style="position: absolute;left: 10vh; top: 1vh;">
+                    <!-- منطقة الروليت -->
+                    <div class="flex-1 flex flex-col items-center justify-center rounded-xl p-8 mb-6">
+                        <div class="relative mb-8">
+                            <div class="roulette-pointer"></div>
+                            <div class="roulette-wheel">
+                                <canvas id="goldenRoulette" class="roulette-canvas" width="695" height="695"></canvas>
+                            </div>
+                        </div>
+                        
+                        <button id="goldenSpinBtn" onclick="spinGoldenRoulette()" class="bg-gradient-to-r from-green-800 to-green-700 hover:from-greeen-900 hover:to-green-800 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-all duration-300">
+                                ابدأ السحب
+                        </button>
+                        
+                        <div id="goldenResult" class="mt-6 text-center text-white font-bold text-xl"></div>
+                    </div>
+
+                    <!-- إضافة المشاركين -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-4" style="position: absolute; top:95%; left:22vh;">
+                        <h3 class="text-white font-bold text-lg mb-4 text-center">➕ إضافة الجوائز</h3>
+                        
+                        <div class="flex gap-4 items-center justify-center">
+                            <input id="goldenNameInput" type="text" placeholder="اسم المشارك..." class="flex-1 max-w-md bg-white/20 text-white placeholder-white/70 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" style="width: 80vh;">
+                            <button onclick="addGoldenParticipant()" class="bg-green-700 hover:bg-orange-800 text-white px-6 py-2 rounded-lg transition-colors duration-300">إضافة</button>
+                            <button onclick="clearGoldenParticipants()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors duration-300">
+                                🗑️ مسح الكل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد حذف المشارك -->
+    <div id="removeModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="text-xl font-bold mb-4 text-yellow-300">🎉 تهانينا!</h2>
+            <h3 class="mb-4 text-gray-950">الفائز هو: <span id="winnerName" class="font-bold text-green-800"></span></h3>
+            <h3 class="mb-6 text-gray-950">هل تريد إزالة هذا المشارك من القائمة؟</h3>
+            <div class="flex gap-4 justify-center">
+                <button onclick="confirmRemove()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg">نعم، احذف</button>
+                <button onclick="cancelRemove()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">لا، احتفظ به</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات عامة
+        let diamondParticipants = [];
+        let goldenParticipants = [];
+        let currentWinner = '';
+        let currentGameType = '';
+        
+        // متغيرات الدوران
+        let diamondRotation = 0;
+        let goldenRotation = 0;
+        let diamondSpinning = false;
+        let goldenSpinning = false;
+        let diamondSpinSpeed = 0;
+        let goldenSpinSpeed = 0;
+      const colors = [
+            '#a76247', '#4b6c4a','#a76247', '#4b6c4a',
+            '#a76247', '#4b6c4a','#a76247', '#4b6c4a',
+            '#a76247', '#4b6c4a','#a76247', '#4b6c4a',
+            '#a76247', '#4b6c4a','#a76247', '#4b6c4a',
+
+           
+        ];
+       
+        // وظائف رسم الروليت
+        function drawWheel(canvasId, participants, rotation = 0) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 280;
+            
+            // مسح الكانفاس
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (participants.length === 0) {
+                // رسم دائرة فارغة مع نص
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = '#162931';
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 24px Cairo, Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = 'transparent';
+                ctx.shadowBlur = 0;
+                ctx.fillText('أضف للبدء', centerX, centerY);
+                return;
+            }
+            
+            const anglePerSlice = (2 * Math.PI) / participants.length;
+            
+            // رسم الشرائح
+            participants.forEach((name, index) => {
+                const startAngle = (index * anglePerSlice) + rotation;
+                const endAngle = ((index + 1) * anglePerSlice) + rotation;
+                const color = colors[index % colors.length];
+                
+                // رسم الشريحة
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // رسم النص
+                ctx.save();
+                const textAngle = startAngle + anglePerSlice / 2;
+                const textRadius = radius * 0.7;
+                const textX = centerX + Math.cos(textAngle) * textRadius;
+                const textY = centerY + Math.sin(textAngle) * textRadius;
+                
+                ctx.translate(textX, textY);
+                ctx.rotate(textAngle + Math.PI / 2);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 20px Cairo, Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = 'rgba(0,0,0,0.8)';
+                ctx.shadowBlur = 4;
+                ctx.fillText(name, 0, 0);
+                ctx.restore();
+            });
+            
+            // رسم الدائرة المركزية
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 30, 0, 2 * Math.PI);
+            ctx.fillStyle = '#435660';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            
+            // رسم الصورة في المركز
+           if(img.complete){
+                ctx.drawImage(img, centerX - 26, centerY - 23, 50, 50);
+           } else {
+            img.onload = function() {
+                 ctx.drawImage(img, centerX - 26, centerY - 23, 50, 50);
+                }
+           }
+        
+            };
+            // في حالة عدم تحميل الصورة، استخدم الإيموجي كبديل
+            
+        
+        
+        // وظائف الحركة
+        function animateDiamondWheel() {
+            if (diamondSpinning) {
+                diamondRotation += diamondSpinSpeed;
+                diamondSpinSpeed *= 0.985; // تقليل أبطأ للسرعة
+                drawWheel('diamondRoulette', diamondParticipants, diamondRotation);
+                
+                if (diamondSpinSpeed < 0.005) {
+                    diamondSpinning = false;
+                    // حساب الفائز بدقة أكبر
+                    const normalizedRotation = ((diamondRotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+                    const anglePerSlice = (2 * Math.PI) / diamondParticipants.length;
+                    // تعديل حساب الفائز ليتطابق مع المؤشر في الأعلى
+                    const pointerAngle = -Math.PI / 2; // المؤشر في الأعلى (12 o'clock)
+                    const adjustedAngle = (pointerAngle - normalizedRotation + (2 * Math.PI)) % (2 * Math.PI);
+                    const winnerIndex = Math.floor(adjustedAngle / anglePerSlice) % diamondParticipants.length;
+                    const winner = diamondParticipants[winnerIndex];
+                    
+                    // إظهار النتيجة
+                    const result = document.getElementById('diamondResult');
+                    const spinBtn = document.getElementById('diamondSpinBtn');
+                    result.innerHTML = ` الفائز هو: <span class="text-orange-400">${winner}</span> `;
+                    spinBtn.disabled = false;
+                    spinBtn.textContent = ' ابدأ السحب';
+                    
+                    // إظهار نافذة التأكيد
+                    currentWinner = winner;
+                    currentGameType = 'diamond';
+                    document.getElementById('winnerName').textContent = winner;
+                    document.getElementById('removeModal').classList.remove('hidden');
+                } else {
+                    requestAnimationFrame(animateDiamondWheel);
+                }
+            }
+        }
+        
+        function animateGoldenWheel() {
+            if (goldenSpinning) {
+                goldenRotation += goldenSpinSpeed;
+                goldenSpinSpeed *= 0.985; // تقليل أبطأ للسرعة
+                drawWheel('goldenRoulette', goldenParticipants, goldenRotation);
+                
+                if (goldenSpinSpeed < 0.005) {
+                    goldenSpinning = false;
+                    // حساب الفائز بدقة أكبر
+                    const normalizedRotation = ((goldenRotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+                    const anglePerSlice = (2 * Math.PI) / goldenParticipants.length;
+                    // تعديل حساب الفائز ليتطابق مع المؤشر في الأعلى
+                    const pointerAngle = -Math.PI / 2; // المؤشر في الأعلى (12 o'clock)
+                    const adjustedAngle = (pointerAngle - normalizedRotation + (2 * Math.PI)) % (2 * Math.PI);
+                    const winnerIndex = Math.floor(adjustedAngle / anglePerSlice) % goldenParticipants.length;
+                    const winner = goldenParticipants[winnerIndex];
+                    
+                    // إظهار النتيجة
+                    const result = document.getElementById('goldenResult');
+                    const spinBtn = document.getElementById('goldenSpinBtn');
+                    result.innerHTML = ` الفائز هو: <span class="text-orange-400">${winner}</span> `;
+                    spinBtn.disabled = false;
+                    spinBtn.textContent = ' ابدأ السحب';
+                    
+                    // إظهار نافذة التأكيد
+                    currentWinner = winner;
+                    currentGameType = 'golden';
+                    document.getElementById('winnerName').textContent = winner;
+                    document.getElementById('removeModal').classList.remove('hidden');
+                } else {
+                    requestAnimationFrame(animateGoldenWheel);
+                }
+            }
+        }
+
+        // التنقل بين الصفحات
+        function showMainPage() {
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('diamondPage').classList.add('hidden');
+            document.getElementById('goldenPage').classList.add('hidden');
+        }
+
+        function showDiamondGame() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('diamondPage').classList.remove('hidden');
+            document.getElementById('goldenPage').classList.add('hidden');
+        }
+
+        function showGoldenGame() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('diamondPage').classList.add('hidden');
+            document.getElementById('goldenPage').classList.remove('hidden');
+        }
+
+        // وظائف إدارة المشاركين - Diamond
+        function addDiamondParticipant() {
+            const input = document.getElementById('diamondNameInput');
+            const name = input.value.trim();
+            
+            if (name && !diamondParticipants.includes(name)) {
+                diamondParticipants.push(name);
+                input.value = '';
+                updateDiamondParticipantsList();
+                updateDiamondRoulette();
+            }
+        }
+
+        function updateDiamondParticipantsList() {
+            const container = document.getElementById('diamondParticipants');
+            container.innerHTML = '';
+            
+            diamondParticipants.forEach((name, index) => {
+                const color = colors[index % colors.length];
+                const div = document.createElement('div');
+                div.className = 'rounded-lg p-3 text-white flex justify-between items-center';
+                div.style.backgroundColor = color;
+                div.innerHTML = `
+                    <span>${name}</span>
+                    <button onclick="removeDiamondParticipant('${name}')" class="text-white hover:text-red-200 text-sm">✕</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function removeDiamondParticipant(name) {
+            diamondParticipants = diamondParticipants.filter(p => p !== name);
+            updateDiamondParticipantsList();
+            updateDiamondRoulette();
+        }
+
+        function clearDiamondParticipants() {
+            diamondParticipants = [];
+            updateDiamondParticipantsList();
+            updateDiamondRoulette();
+        }
+
+        function updateDiamondRoulette() {
+            diamondRotation = 0; // تصفير الدوران عند تغيير الأسماء
+            drawWheel('diamondRoulette', diamondParticipants, diamondRotation);
+        }
+
+        // وظائف إدارة المشاركين - Golden
+        function addGoldenParticipant() {
+            const input = document.getElementById('goldenNameInput');
+            const name = input.value.trim();
+            
+            if (name && !goldenParticipants.includes(name)) {
+                goldenParticipants.push(name);
+                input.value = '';
+                updateGoldenParticipantsList();
+                updateGoldenRoulette();
+            }
+        }
+
+        function updateGoldenParticipantsList() {
+            const container = document.getElementById('goldenParticipants');
+            container.innerHTML = '';
+            
+            goldenParticipants.forEach((name, index) => {
+                const color = colors[index % colors.length];
+                const div = document.createElement('div');
+                div.className = 'rounded-lg p-3 text-white flex justify-between items-center';
+                div.style.backgroundColor = color;
+                div.innerHTML = `
+                    <span>${name}</span>
+                    <button onclick="removeGoldenParticipant('${name}')" class="text-white hover:text-red-200 text-sm">✕</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function removeGoldenParticipant(name) {
+            goldenParticipants = goldenParticipants.filter(p => p !== name);
+            updateGoldenParticipantsList();
+            updateGoldenRoulette();
+        }
+
+        function clearGoldenParticipants() {
+            goldenParticipants = [];
+            updateGoldenParticipantsList();
+            updateGoldenRoulette();
+        }
+
+        function updateGoldenRoulette() {
+            goldenRotation = 0; // تصفير الدوران عند تغيير الأسماء
+            drawWheel('goldenRoulette', goldenParticipants, goldenRotation);
+        }
+
+        // وظائف الروليت للـ Diamond Winners
+        function spinDiamondRoulette() {
+            if (diamondParticipants.length === 0) {
+                alert('يجب إضافة مشاركين أولاً!');
+                return;
+            }
+            
+            if (diamondSpinning) return;
+            
+            const spinBtn = document.getElementById('diamondSpinBtn');
+            const result = document.getElementById('diamondResult');
+            
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'جاري السحب...';
+            result.textContent = '';
+            
+            diamondSpinning = true;
+            diamondSpinSpeed = 0.4 + Math.random() * 0.3; // سرعة عشوائية أعلى
+            
+            // بدء الحركة
+            requestAnimationFrame(animateDiamondWheel);
+        }
+
+        // وظائف الروليت للـ Golden Winners
+        function spinGoldenRoulette() {
+            if (goldenParticipants.length === 0) {
+                alert('يجب إضافة مشاركين أولاً!');
+                return;
+            }
+            
+            if (goldenSpinning) return;
+            
+            const spinBtn = document.getElementById('goldenSpinBtn');
+            const result = document.getElementById('goldenResult');
+            
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'جاري السحب...';
+            result.textContent = '';
+            
+            goldenSpinning = true;
+            goldenSpinSpeed = 0.4 + Math.random() * 0.3; // سرعة عشوائية أعلى
+            
+            // بدء الحركة
+            requestAnimationFrame(animateGoldenWheel);
+        }
+
+        // وظائف نافذة التأكيد
+        function confirmRemove() {
+            if (currentGameType === 'diamond') {
+                removeDiamondParticipant(currentWinner);
+            } else if (currentGameType === 'golden') {
+                removeGoldenParticipant(currentWinner);
+            }
+            document.getElementById('removeModal').classList.add('hidden');
+        }
+
+        function cancelRemove() {
+            document.getElementById('removeModal').classList.add('hidden');
+        }
+
+        // إضافة وظيفة الإرسال بالضغط على Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة الكانفاس
+            drawWheel('diamondRoulette', diamondParticipants);
+            drawWheel('goldenRoulette', goldenParticipants);
+            
+            document.getElementById('diamondNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addDiamondParticipant();
+                }
+            });
+            
+            document.getElementById('goldenNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addGoldenParticipant();
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f52fad773a52c7',t:'MTc1NTIyNDE0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
